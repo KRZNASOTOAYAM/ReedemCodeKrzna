@@ -5,92 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reedem Kode Krzna Store</title>
 <style>
-  *{box-sizing:border-box;font-family:Arial,sans-serif}
-  body{margin:0;background:#0f0f0f;color:#fff;display:flex;justify-content:center;padding:20px}
-  .card{width:100%;max-width:420px;background:#1a1a1a;border-radius:16px;padding:24px;text-align:center}
-  h1{font-size:24px;margin:0 0 6px}
-  p{color:#bbb;font-size:14px;margin:0 0 18px}
-  label{display:block;text-align:left;font-size:13px;margin:14px 0 6px;color:#ddd}
-  input{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;outline:none;font-size:15px}
-  input:focus{border-color:#ffcc00}
-  button{width:100%;padding:14px;border:0;border-radius:10px;background:#ffcc00;font-weight:700;font-size:16px;cursor:pointer;margin-top:18px}
-  button:disabled{opacity:.5;cursor:not-allowed}
-  .result{margin-top:18px;padding:16px;border-radius:12px;display:none;text-align:left;font-size:14px;line-height:1.6}
-  .success{background:#143d22;border:1px solid #2ecc71}
-  .error{background:#4a1717;border:1px solid #e74c3c}
-  .claim{font-weight:700;color:#ffcc00;font-size:16px}
-  .wa{display:block;text-align:center;background:#25D366;color:#000;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;margin-top:12px}
-  small{color:#888}
+body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0;padding:20px;text-align:center}
+.box{background:#1e293b;padding:20px;border-radius:16px;max-width:420px;margin:20px auto}
+h1{color:#facc15;font-size:24px;margin:0}
+p{color:#cbd5e1;font-size:14px}
+input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;box-sizing:border-box;font-size:16px;text-align:center;text-transform:uppercase}
+button{width:100%;padding:14px;background:#facc15;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+#hasil{margin-top:15px;padding:15px;border-radius:10px;display:none;text-align:left;background:#14532d}
+.wa{display:block;text-align:center;margin-top:12px;background:#22c55e;color:white;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+.error{background:#7f1d1d !important}
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>Reedem Kode Krzna Store</h1>
-  <p>Masukin nama dulu, baru bisa redeem kode. 1 hari cuma boleh redeem 1 kode.</p>
-  <label>Nama Kamu</label>
-  <input id="nama" placeholder="Contoh: Rizky" autocomplete="off">
-  <label>Kode Reedem</label>
-  <input id="kode" placeholder="Contoh: KRZNA-SOTO-01" autocomplete="off">
-  <button id="btn" onclick="redeem()">REDEEM SEKARANG</button>
-  <div id="result" class="result"></div>
-  <br><small>50 kode total, 1 kode cuma bisa dipakai 1x.</small>
+<div class="box">
+<h1>KRZNA STORE</h1>
+<p>Reedem Kode Kamu, Dapatkan Hadiah!</p>
+<p style="font-size:12px;color:#facc15">1 Hari Hanya Boleh Redeem 1 Kode</p>
+<label>Nama Kamu</label>
+<input id="nama" type="text" placeholder="CONTOH: RIZKY">
+<label>Kode Rahasia</label>
+<input id="kode" type="text" placeholder="CONTOH: KRZNA-01">
+<button type="button" onclick="redeem()">REDEEM SEKARANG</button>
+<div id="hasil"></div>
+<p style="font-size:12px;color:#94a3b8">Kode hanya dikasih sama Krzna Store ya, jangan dibagikan!</p>
 </div>
 <script>
-  const WA_NUMBER = "628133844596";
-  const KODE_VALID = {
-    "KRZNA-SOTO-01":true,"KRZNA-SOTO-02":true,"KRZNA-SOTO-03":true,"KRZNA-SOTO-04":true,"KRZNA-SOTO-05":true,
-    "KRZNA-NASGOR-06":true,"KRZNA-NASGOR-07":true,"KRZNA-NASGOR-08":true,"KRZNA-NASGOR-09":true,"KRZNA-NASGOR-10":true,
-    "KRZNA-HYTAM-11":true,"KRZNA-HYTAM-12":true,"KRZNA-HYTAM-13":true,"KRZNA-HYTAM-14":true,"KRZNA-HYTAM-15":true,
-    "SOTO-KRZNA-16":true,"SOTO-KRZNA-17":true,"SOTO-KRZNA-18":true,"SOTO-KRZNA-19":true,"SOTO-KRZNA-20":true,
-    "NASGOR-KRZNA-21":true,"NASGOR-KRZNA-22":true,"NASGOR-KRZNA-23":true,"NASGOR-KRZNA-24":true,"NASGOR-KRZNA-25":true,
-    "HYTAM-KRZNA-26":true,"HYTAM-KRZNA-27":true,"HYTAM-KRZNA-28":true,"HYTAM-KRZNA-29":true,"HYTAM-KRZNA-30":true,
-    "KEWER-KRZNA-31":true,"KEWER-KRZNA-32":true,"KEWER-KRZNA-33":true,"KEWER-KRZNA-34":true,"KEWER-KRZNA-35":true,
-    "KRZNA-KEWER-36":true,"KRZNA-KEWER-37":true,"KRZNA-KEWER-38":true,"KRZNA-KEWER-39":true,"KRZNA-KEWER-40":true,
-    "SOTO-NASGOR-KRZNA-41":true,"NASGOR-SOTO-KRZNA-42":true,"HYTAM-KEWER-KRZNA-43":true,"KEWER-HYTAM-KRZNA-44":true,"KRZNA-SOTO-NASGOR-45":true,
-    "KRZNA-HYTAM-KEWER-46":true,"SOTO-HYTAM-KRZNA-47":true,"NASGOR-KEWER-KRZNA-48":true,"KEWER-SOTO-KRZNA-49":true,"KRZNA-KEWER-NASGOR-50":true
-  };
-  const HADIAH = [
-    "Diskon 20% All Item","Diskon 20% All Item","Diskon 20% All Item","Diskon 20% All Item",
-    "Diskon 50% All Item","Diskon 50% All Item",
-    "5 Web Gratis","10 Web Gratis","3 Apk Gratis","Free Canva Education"
-  ];
-  function todayStr(){
-    const d = new Date();
-    return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
-  }
-  function show(msg, isSuccess){
-    const el = document.getElementById("result");
-    el.style.display = "block";
-    el.className = "result " + (isSuccess ? "success" : "error");
-    el.innerHTML = msg;
-  }
-  function redeem(){
-    const nama = document.getElementById("nama").value.trim();
-    const kode = document.getElementById("kode").value.trim().toUpperCase();
-    if(!nama){ show("Isi nama dulu ya, sebelum redeem kode.", false); return; }
-    if(!kode){ show("Isi kode redeemnya dulu.", false); return; }
-    const keyUser = "krzna_user_" + nama.toLowerCase();
-    const last = JSON.parse(localStorage.getItem(keyUser) || "null");
-    if(last && last.tanggal === todayStr()){
-      show("Kamu sudah redeem hari ini. Coba lagi besok ya, "+nama+". Kode kamu tadi: <b>"+last.kode+"</b>", false);
-      return;
-    }
-    if(!KODE_VALID[kode]){ show("Kode yang kamu masukkan salah atau tidak ditemukan.", false); return; }
-    const used = JSON.parse(localStorage.getItem("krzna_used") || "{}");
-    if(used[kode]){ show("Kode ini sudah dipakai orang lain.", false); return; }
-    const hadiah = HADIAH[Math.floor(Math.random()*HADIAH.length)];
-    const klaim = "CLAIM-" + Math.random().toString(36).slice(2,6).toUpperCase() + "-" + Math.floor(100+Math.random()*900);
-    const kadaluarsa = "7 Januari 2027";
-    used[kode] = { nama: nama, hadiah: hadiah, klaim: klaim, tanggal: todayStr() };
-    localStorage.setItem("krzna_used", JSON.stringify(used));
-    localStorage.setItem(keyUser, JSON.stringify({ tanggal: todayStr(), kode: kode, hadiah: hadiah, klaim: klaim }));
-    const pesanWA = encodeURIComponent("Halo Krzna, saya "+nama+", kode saya "+kode+", saya dapat "+hadiah+", kode klaim saya "+klaim);
-    show(
-      "Selamat! Kode yang kamu masukkan benar, kamu mendapatkan <b>"+hadiah+"</b>. Segera chat Krzna sekarang! Hadiah akan kadaluarsa pada tanggal <b>"+kadaluarsa+"</b>.<br><br>Kode Klaim: <span class='claim'>"+klaim+"</span><br>Nama: <b>"+nama+"</b><br>Kode: <b>"+kode+"</b><br><br>Screenshot halaman ini lalu chat Krzna ya!" +
-      "<a class='wa' target='_blank' href='https://wa.me/"+WA_NUMBER+"?text="+pesanWA+"'>Chat Krzna Sekarang</a>",
-      true
-    );
-  }
+const WA_NUMBER = "628133844596";
+const hadiahList = {
+"KRZNA-01": "Diskon 20% All Item",
+"KRZNA-02": "Diskon 10% All Item",
+"KRZNA-03": "Diskon 50% All Item",
+"KRZNA-04": "Free Canva Education",
+"KRZNA-05": "10 Web Gratis",
+"KRZNA-06": "3 Apk Gratis",
+"KRZNA-07": "5 Web Gratis",
+"KRZNA-08": "Poster Gratis",
+"KRZNA-09": "Diskon 20% All Item",
+"KRZNA-10": "Diskon 10% All Item",
+"KRZNA-11": "Diskon 50% All Item",
+"KRZNA-12": "Free Canva Education",
+"KRZNA-13": "10 Web Gratis",
+"KRZNA-14": "3 Apk Gratis",
+"KRZNA-15": "5 Web Gratis",
+"KRZNA-16": "Poster Gratis",
+"KRZNA-17": "Diskon 20% All Item",
+"KRZNA-18": "Diskon 10% All Item",
+"KRZNA-19": "Diskon 50% All Item",
+"KRZNA-20": "Free Canva Education",
+"KRZNA-21": "10 Web Gratis",
+"KRZNA-22": "3 Apk Gratis",
+"KRZNA-23": "5 Web Gratis",
+"KRZNA-24": "Poster Gratis",
+"KRZNA-25": "Diskon 20% All Item",
+"KRZNA-26": "Diskon 10% All Item",
+"KRZNA-27": "Diskon 50% All Item",
+"KRZNA-28": "Free Canva Education",
+"KRZNA-29": "10 Web Gratis",
+"KRZNA-30": "3 Apk Gratis"
+};
+function getToday(){
+const d = new Date();
+return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+}
+function redeem(){
+const nama = document.getElementById("nama").value.trim();
+const kode = document.getElementById("kode").value.trim().toUpperCase();
+const hasil = document.getElementById("hasil");
+const today = getToday();
+const lastDate = localStorage.getItem("krzna_last_date");
+const lastKode = localStorage.getItem("krzna_last_kode") || "";
+if(lastDate === today){
+hasil.style.display = "block";
+hasil.classList.add("error");
+hasil.innerHTML = "Kamu sudah redeem hari ini!<br>Kode: " + lastKode + "<br>Coba lagi besok ya!";
+return;
+}
+if(!nama || !kode){
+hasil.style.display = "block";
+hasil.className = "";
+hasil.classList.add("error");
+hasil.innerHTML = "Isi nama dan kode rahasia dulu!";
+return;
+}
+if(!hadiahList[kode]){
+hasil.style.display = "block";
+hasil.classList.add("error");
+hasil.innerHTML = "Kode rahasia salah! Cek lagi kodenya.";
+return;
+}
+if(localStorage.getItem("krzna_used_" + kode) === "1"){
+hasil.style.display = "block";
+hasil.classList.add("error");
+hasil.innerHTML = "Kode ini sudah dipakai!";
+return;
+}
+localStorage.setItem("krzna_used_" + kode, "1");
+localStorage.setItem("krzna_last_date", today);
+localStorage.setItem("krzna_last_kode", kode);
+const klaim = "KZ-" + Math.floor(1000 + Math.random()*9000);
+const pesanWA = encodeURIComponent("Halo Krzna Store! Saya " + nama + " mau klaim hadiah " + hadiahList[kode] + " kode " + kode + " kode klaim " + klaim);
+hasil.style.display = "block";
+hasil.classList.remove("error");
+hasil.innerHTML = "<b>BERHASIL!</b><br>Nama: " + nama + "<br>Hadiah: " + hadiahList[kode] + "<br>Kode Klaim: <b>" + klaim + "</b><br><a class='wa' target='_blank' href='https://wa.me/" + WA_NUMBER + "?text=" + pesanWA + "'>Chat Krzna Sekarang</a>";
+}
 </script>
 </body>
 </html>
